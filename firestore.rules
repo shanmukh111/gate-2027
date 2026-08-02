@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// Paste this into: Firebase console -> Firestore Database -> Rules -> Publish.
+//
+// It says one thing: a signed-in person can read and write exactly one
+// document, the one named after their own user id. Nobody can read anybody
+// else's progress, and nobody who isn't signed in can read anything.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

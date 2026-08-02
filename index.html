@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GATE CS 2027 — Runway</title>
+<meta name="description" content="A 27-week study plan and progress tracker for GATE Computer Science 2027.">
+<meta name="theme-color" content="#E9EBE5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%232F5D50'/><text x='50' y='68' font-size='52' font-family='monospace' fill='white' text-anchor='middle'>27</text></svg>">
+
+<style>
+  :root{
+    --paper:#E9EBE5; --card:#FBFBF8; --ink:#16181C; --dim:#6E7369;
+    --rule:#D3D6CC; --pine:#2F5D50; --pine-soft:#C9D6D0; --brick:#B03A24;
+    --display:"Bricolage Grotesque",system-ui,sans-serif;
+    --body:"Inter",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 20px 72px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  a{color:var(--pine);text-underline-offset:2px}
+  a:hover{color:var(--brick)}
+  [hidden]{display:none !important}
+
+  /* ---------- sign-in screen ---------- */
+  .gate{min-height:100vh;display:grid;place-items:center;padding:28px 20px}
+  .gate-in{max-width:430px;width:100%}
+  .gate h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,7vw,42px);letter-spacing:-.035em;line-height:1.02;margin:14px 0 10px}
+  .gate p{color:#2B2E33;margin:0 0 8px}
+  .gate .fine{font-size:13px;color:var(--dim);margin-top:18px}
+  .gbtn{display:inline-flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--rule);border-radius:3px;
+    padding:12px 18px;cursor:pointer;font-family:var(--body);font-size:15px;font-weight:500;color:var(--ink);margin-top:22px}
+  .gbtn:hover{border-color:var(--pine);box-shadow:0 2px 10px rgba(22,24,28,.07)}
+  .gbtn svg{width:18px;height:18px;flex-shrink:0}
+  .gate-strip{display:flex;gap:3px;align-items:flex-end;height:44px;margin-bottom:6px}
+  .gate-strip i{flex:1;background:var(--pine-soft);border-radius:1px}
+  .err{background:#F6EDE9;border:1px solid #E3C6BC;border-left:3px solid var(--brick);padding:11px 14px;
+    border-radius:2px;margin-top:18px;font-size:13.5px}
+  .err code{font-family:var(--mono);font-size:12px;background:#EFE2DC;padding:1px 4px;border-radius:2px}
+
+  /* ---------- account bar ---------- */
+  .pbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--rule)}
+  .who{display:flex;align-items:center;gap:10px;min-width:0}
+  .avatar{width:30px;height:30px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;
+    font-family:var(--mono);font-size:12px;font-weight:600;flex-shrink:0;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .who-n{font-family:var(--display);font-weight:600;font-size:15px;line-height:1.15;min-width:0}
+  .who-n em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim);
+    text-transform:uppercase;margin-top:1px;overflow:hidden;text-overflow:ellipsis}
+  .pbtns{display:flex;gap:6px;flex-wrap:wrap}
+  .ghost{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:none;
+    border:1px solid var(--rule);color:var(--dim);padding:6px 11px;border-radius:2px;cursor:pointer}
+  .ghost:hover{border-color:var(--brick);color:var(--brick)}
+  .banner{background:#F6EDE9;border:1px solid #E3C6BC;border-left:3px solid var(--brick);
+    padding:11px 14px;border-radius:2px;margin-bottom:18px;font-size:13.5px}
+
+  /* ---------- hero ---------- */
+  .hero{border-bottom:1px solid var(--rule);padding-bottom:20px}
+  .hero-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .count{display:flex;align-items:flex-end;gap:12px;margin:12px 0 4px}
+  .count-num{font-family:var(--mono);font-weight:600;font-size:clamp(52px,12vw,96px);line-height:.82;letter-spacing:-.04em;color:var(--brick)}
+  .count-unit{font-family:var(--display);font-weight:800;font-size:clamp(19px,4vw,28px);line-height:1.1;letter-spacing:-.02em;padding-bottom:4px}
+  .count-sub{font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:20px}
+  .stat-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .stat-v{font-family:var(--display);font-weight:800;font-size:25px;letter-spacing:-.02em;margin-top:2px}
+  .stat-v small{font-family:var(--body);font-weight:500;font-size:12px;color:var(--dim);letter-spacing:0}
+
+  /* ---------- rail ---------- */
+  .rail-block{margin:28px 0 30px}
+  .rail{display:flex;align-items:flex-end;gap:3px;height:74px;margin-top:10px}
+  .tick{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;background:none;border:0;padding:0;cursor:pointer;height:100%}
+  .tick-bar{width:100%;background:var(--rule);border-radius:1px;position:relative;overflow:hidden;transition:background .15s}
+  .tick-fill{position:absolute;left:0;right:0;bottom:0;background:var(--pine);transition:height .25s ease}
+  .tick:hover .tick-bar{background:var(--pine-soft)}
+  .tick.now .tick-bar{outline:2px solid var(--brick);outline-offset:1px}
+  .tick.sel .tick-bar{background:var(--pine-soft)}
+  .rail-axis{display:flex;gap:3px;margin-top:6px}
+  .band{border-top:1px solid var(--ink);padding-top:5px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .band.b1{border-top-width:3px;border-color:var(--pine)}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-bottom:22px;flex-wrap:wrap}
+  .tab{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;background:none;border:0;
+    border-bottom:2px solid transparent;color:var(--dim);padding:10px 13px;cursor:pointer;margin-bottom:-1px}
+  .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brick)}
+  .tab:focus-visible,.tick:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:3px;margin-bottom:12px}
+  .card-hd{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;background:none;border:0;width:100%;
+    text-align:left;font:inherit;color:inherit}
+  .card-hd:hover{background:#F3F4EF}
+  .wk-no{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em;min-width:32px}
+  .card-t{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.01em;flex:1;min-width:0}
+  .card-t em{font-style:normal;color:var(--dim);font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;display:block;font-weight:400;margin-top:2px}
+  .meter{width:74px;height:4px;background:var(--rule);border-radius:2px;overflow:hidden;flex-shrink:0}
+  .meter > i{display:block;height:100%;background:var(--pine);border-radius:2px;transition:width .25s}
+  .pct{font-family:var(--mono);font-size:11px;color:var(--dim);min-width:34px;text-align:right}
+  .card-bd{display:none;padding:2px 16px 16px;border-top:1px solid var(--rule)}
+  .card.open .card-bd{display:block}
+  .now-badge{font-family:var(--mono);font-size:9px;letter-spacing:.1em;background:var(--brick);color:#fff;padding:2px 5px;border-radius:2px}
+
+  /* ---------- rows ---------- */
+  .grp-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:15px 0 6px}
+  .row{display:flex;align-items:flex-start;gap:8px;padding:4px 0}
+  .item{display:flex;align-items:flex-start;gap:10px;cursor:pointer;flex:1;min-width:0}
+  .item input{position:absolute;opacity:0;width:0;height:0}
+  .box{width:15px;height:15px;border:1.5px solid var(--dim);border-radius:2px;flex-shrink:0;margin-top:3px;position:relative;transition:.12s}
+  .item:hover .box{border-color:var(--pine)}
+  .item input:checked ~ .box{background:var(--pine);border-color:var(--pine)}
+  .item input:checked ~ .box::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(43deg)}
+  .item input:checked ~ .txt{color:var(--dim);text-decoration:line-through;text-decoration-thickness:1px}
+  .txt{flex:1;font-size:14.5px;min-width:0}
+  .txt small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.04em;text-decoration:none}
+  .hrs{font-family:var(--mono);font-size:11px;color:var(--dim);flex-shrink:0;padding-top:3px}
+  .exp{background:none;border:1px solid var(--rule);border-radius:2px;color:var(--dim);cursor:pointer;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;padding:2px 6px;flex-shrink:0;margin-top:2px}
+  .exp:hover{border-color:var(--pine);color:var(--pine)}
+  .subs{margin:0 0 10px 25px;padding:8px 0 8px 14px;border-left:2px solid var(--pine-soft)}
+  .subs ul{margin:0;padding-left:16px}
+  .subs li{font-size:13.5px;color:#3A3E44;margin-bottom:3px}
+
+  /* ---------- resources ---------- */
+  .res{margin-top:6px}
+  .res a,.res span.noline{display:flex;gap:9px;align-items:baseline;padding:5px 0;font-size:13.5px;text-decoration:none;color:var(--ink);border-bottom:1px dotted var(--rule)}
+  .res a:hover{color:var(--brick)}
+  .res a:hover .rk{border-color:var(--brick);color:var(--brick)}
+  .rk{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule);
+    color:var(--dim);padding:1px 5px;border-radius:2px;flex-shrink:0;min-width:52px;text-align:center}
+  .rk.tuf{border-color:var(--brick);color:var(--brick)}
+  .rk.pyq{border-color:var(--pine);color:var(--pine)}
+  .tufnote{background:#F6F1E9;border-left:2px solid var(--brick);padding:9px 12px;margin:10px 0 0;font-size:13.5px;border-radius:0 2px 2px 0}
+  .tufnote b{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--brick);display:block;margin-bottom:3px}
+
+  /* ---------- prose ---------- */
+  .prose{max-width:66ch}
+  .prose h3{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.02em;margin:26px 0 8px}
+  .prose p{margin:0 0 12px;color:#2B2E33}
+  .slot{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule)}
+  .slot-t{font-family:var(--mono);font-size:12px;color:var(--brick);min-width:106px;flex-shrink:0;padding-top:1px}
+  .slot-d span{display:block;color:var(--dim);font-size:13px}
+  .note{border-left:2px solid var(--pine);padding:2px 0 2px 14px;margin:18px 0;color:#2B2E33}
+  ul.tight{margin:0 0 12px;padding-left:18px}
+  ul.tight li{margin-bottom:5px}
+
+  /* ---------- modal ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(22,24,28,.45);display:grid;place-items:center;padding:20px;z-index:50}
+  .modal{background:var(--card);border:1px solid var(--rule);border-radius:4px;max-width:520px;width:100%;padding:22px;
+    max-height:86vh;overflow:auto;box-shadow:0 18px 50px rgba(22,24,28,.18)}
+  .modal h2{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;margin:0 0 6px}
+  .modal p{margin:0 0 14px;font-size:14px;color:#2B2E33}
+  .modal textarea{width:100%;font-family:var(--mono);font-size:11.5px;min-height:150px;line-height:1.45;padding:10px 12px;
+    border:1px solid var(--rule);border-radius:2px;background:#fff;color:var(--ink)}
+  .mrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .solid{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--pine);
+    border:1px solid var(--pine);color:#fff;padding:9px 15px;border-radius:2px;cursor:pointer}
+  .solid:hover{background:#254A40}
+
+  .foot{margin-top:38px;padding-top:16px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+  .save-state{font-family:var(--mono);font-size:11px;color:var(--dim)}
+
+  @media (max-width:620px){
+    .wrap{padding:16px 14px 60px}
+    .stats{gap:16px}
+    .rail{height:56px}
+    .band{font-size:9px;letter-spacing:.05em}
+    .card-t{font-size:15px}
+    .meter{width:44px}
+    .slot{flex-direction:column;gap:2px}
+    .slot-t{min-width:0}
+    .rk{min-width:46px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= SIGN IN ================= -->
+<section class="gate" id="gate" hidden>
+  <div class="gate-in">
+    <div class="gate-strip" aria-hidden="true">
+      <i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:66%"></i>
+      <i style="height:58%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:90%"></i>
+      <i style="height:62%"></i><i style="height:100%"></i><i style="height:54%"></i><i style="height:46%"></i>
+    </div>
+    <div class="eyebrow">GATE 2027 &middot; Computer Science &amp; IT</div>
+    <h1>27 weeks. 79 topics. One plan.</h1>
+    <p>Sign in and your progress follows you to every device you use — phone on the commute, laptop at night.</p>
+    <button class="gbtn" id="signin">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.8 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.8c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7.2-10.2 7.2-17.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.4 0 20.1 0 24s1 7.6 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.8 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg>
+      Continue with Google
+    </button>
+    <div id="gate-err"></div>
+    <p class="fine">Only your name, email and progress are stored, in your own Firebase project. Nothing is shared with anyone.</p>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<div class="wrap" id="app" hidden>
+  <div class="pbar">
+    <div class="who">
+      <div class="avatar" id="av">–</div>
+      <div class="who-n" id="pname">—<em id="pmeta"></em></div>
+    </div>
+    <div class="pbtns">
+      <button class="ghost" id="backup">Export</button>
+      <button class="ghost" id="restore">Import</button>
+      <button class="ghost" id="signout">Sign out</button>
+    </div>
+  </div>
+
+  <div id="warn"></div>
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="eyebrow">GATE 2027 &middot; Computer Science &amp; IT &middot; Organised by IIT Madras</div>
+      <div class="eyebrow" id="phase-now">—</div>
+    </div>
+    <div class="count">
+      <div class="count-num" id="days">—</div>
+      <div>
+        <div class="count-unit">days to paper day</div>
+        <div class="count-sub">Planning to the first exam date: Sat 6 Feb 2027</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><div class="stat-k">Syllabus covered</div><div class="stat-v"><span id="pct-all">0%</span> <small id="hrs-all"></small></div></div>
+      <div><div class="stat-k">Week</div><div class="stat-v"><span id="wk-now">1</span><small> of 27</small></div></div>
+      <div><div class="stat-k">Study load</div><div class="stat-v">22<small> hrs/week</small></div></div>
+      <div><div class="stat-k">Next deadline</div><div class="stat-v" style="font-size:19px" id="deadline">—</div></div>
+    </div>
+  </header>
+
+  <section class="rail-block">
+    <div class="eyebrow">The 27 weeks — bar height is that week's new-topic load, fill is what you've finished</div>
+    <div class="rail" id="rail"></div>
+    <div class="rail-axis" id="axis"></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="week" aria-selected="true">This week</button>
+    <button class="tab" role="tab" data-tab="plan" aria-selected="false">Full plan</button>
+    <button class="tab" role="tab" data-tab="syl" aria-selected="false">Syllabus &amp; resources</button>
+    <button class="tab" role="tab" data-tab="rhythm" aria-selected="false">Weekly rhythm</button>
+  </nav>
+
+  <div id="panel"></div>
+
+  <div class="foot">
+    <span class="save-state" id="save">Loading…</span>
+    <button class="ghost" id="reset">Clear all progress</button>
+  </div>
+</div>
+
+<div id="mount"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
